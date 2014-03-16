@@ -226,6 +226,11 @@ Converting collections - has to be simple
        translateNum.put(obj.getNumber(), obj.getTranslation());
    }
 ```
+Scala version of such transformation would be
+```scala
+    // scala
+    val translateNum: Map[Int, String] = objects.map(obj => (obj.getNumber(), obj.getTranslation())).toMap
+```
 
 Formatting string
 -----------------
