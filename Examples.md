@@ -213,7 +213,7 @@ Converting collections - has to be simple
    List<String> backToList = fruitsArray.toList();                  // trick not required here, arrays are not generic
    // Iterator<String> fruitsArrayItor = Arrays.asList(fruitsArray).iterator;
 ```
-
+### Convert list of pairs to map
 ```scala
    // scala
    val translateNum: Map[Int, String] = List((1, "one"), (2, "two"), (10, "ten")).toMap
