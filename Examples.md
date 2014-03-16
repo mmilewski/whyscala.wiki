@@ -218,9 +218,9 @@ Converting collections - has to be simple
    // scala
    val translateNum: Map[Int, String] = List((1, "one"), (2, "two"), (10, "ten")).toMap
 ```
+Well, we don't event have pairs in Java. However, for list of objects it would be
 ```java
    // java
-   // well, we don't event have pairs, but for list of objects
    Map<Integer, String> translateNum = Maps.newHashMap();      // Gauva library
    for (MagicObject obj: objects) {
        translateNum.put(obj.getNumber(), obj.getTranslation());
