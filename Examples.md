@@ -116,9 +116,17 @@ PoKeMOniZe string
 -----------------
 Quick stub method for different purposes (e.g. simplest alignment after protocol change).
 ```scala
-  // scala
-  def pokemonize(str: String): String = str.map(char => if (Random.nextBoolean()) char.toUpper else char.toLower)
-  def pokemonize(strings: Traversable[String]): Traversable[String] = strings.map(pokemonize)
+    // scala
+    def pokemonize(str: String): String = {
+        str.map(char => if (Random.nextBoolean()) char.toUpper else char.toLower)
+    }
+
+    def pokemonizeAll(strings: Traversable[String]): Traversable[String] = {
+        strings.map(pokemonize)
+    }
+
+    println(pokemonize("hello hello"))   // e.g. HeLLo woRLD
+    println(pokemonizeAll(Seq("hello", "world")))  // e.g. Seq(hELlo, WorlD)
 ```
 ```java
     // java
@@ -141,6 +149,19 @@ Quick stub method for different purposes (e.g. simplest alignment after protocol
             result.add(pokemonize(result));
         }
         return result;
+    }
+```
+### Pokemonize part of string
+The other day you would like to consider only part of input string as input. Of course you can write auxiliary function
+```scala
+    // scala
+    def pokemonizeLastPart(str: String): String = pokemonize(str.split('.').last)
+```
+```java
+    // java
+    public String pokemonizeLastPart(String str) {
+        String[] parts = str.split('.');
+        return parts[parts.length-1];
     }
 ```
 
