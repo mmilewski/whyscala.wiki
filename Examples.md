@@ -121,9 +121,7 @@ Quick stub method for different purposes (e.g. simplest alignment after protocol
         str.map(char => if (Random.nextBoolean()) char.toUpper else char.toLower)
     }
 
-    def pokemonizeAll(strings: Traversable[String]): Traversable[String] = {
-        strings.map(pokemonize)
-    }
+    def pokemonizeAll(strings: Traversable[String]): Traversable[String] = strings.map(pokemonize)
 
     println(pokemonize("hello hello"))   // e.g. HeLLo woRLD
     println(pokemonizeAll(Seq("hello", "world")))  // e.g. Seq(hELlo, WorlD)
