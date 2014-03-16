@@ -141,7 +141,7 @@ Quick stub method for different purposes (e.g. simplest alignment after protocol
         return sb.toString();
     }
 
-     List<String> pokemonize(Collection<String> strings) {
+     List<String> pokemonizeAll(Collection<String> strings) {
         List<String> result = new ArrayList<String>();
         for (String s : strings) {
             result.add(pokemonize(result));
