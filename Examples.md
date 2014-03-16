@@ -158,8 +158,13 @@ The other day you would like to consider only part of input string as input. Of 
 ```java
     // java
     public String pokemonizeLastPart(String str) {
-        String[] parts = str.split('.');
+        String[] parts = str.split("\\.");
         return parts[parts.length-1];
+    }
+
+    // alternative
+    public String pokemonizeLastPart(String str) {
+        return Iterables.getLast(Arrays.asList(str.split("\\.")));
     }
 ```
 
