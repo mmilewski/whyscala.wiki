@@ -1,4 +1,9 @@
+{:toc}
+
 [TOC]
+
+@@TOC@@
+
 
 Scala
 =====
