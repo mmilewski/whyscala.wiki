@@ -26,31 +26,6 @@ Simple filtering
     // them separate.
 ```
 
-Another example + string interpolation
-```scala
-    case class Person(val name:String, val age:Int, val isMan: Boolean)
-    val people = List(
-         Person("Marcin", 20, true),  // `new` is not required becaue Person is a `case class`, not just a `class` 
-         Person("Dorota", 10, false), 
-         Person("Peter", 16, true))
-    
-    // for each man with name "Marcin" or "Peter" print his name and age
-    val goodNames = Set("Marcin", "Peter")
-    people.filter(person => person.isMan && goodNames.contains(person.name)).foreach{ person =>
-        println(s"${person.name} is ${person.age} years old.") 
-    }
-```
-So you say it wouldn't take a lot more code in Java, eh? What if I want to do further processing on these filtered people? In Scala, I just extract variable `folks`
-```scala
-    // for each man with name "Marcin" or "Peter" print his name and age
-    val goodNames = Set("Marcin", "Peter")
-    val folks = people.filter(person => person.isMan && goodNames.contains(person.name))
-    folks.foreach { person =>
-        println(s"${person.name} is ${person.age} years old.") 
-    }
-    folks.filter(_.age > 18).foreach(giveBeer(_))
-```
-
 Partitioning, Grouping
 ----------------------
 ```scala
