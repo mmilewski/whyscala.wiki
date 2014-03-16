@@ -150,7 +150,7 @@ Quick stub method for different purposes (e.g. simplest alignment after protocol
     }
 ```
 ### Pokemonize part of string
-The other day you would like to consider only part of input string as input. Of course you can write auxiliary function
+The other day you would like to consider only part of input string as input. It would be 
 ```scala
     // scala
     def pokemonizeLastPart(str: String): String = pokemonize(str.split('.').last)
