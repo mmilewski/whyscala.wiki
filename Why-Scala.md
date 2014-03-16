@@ -94,6 +94,7 @@ Where can I learn?
 * Twitter's Scala School http://twitter.github.io/scala_school/
 * Twitter's Effective Scala http://twitter.github.io/effectivescala/
 * Guides and Overviews http://docs.scala-lang.org/overviews/
+* Detailed Scala reference (as seen by Java developer) https://github.com/mbonaci/scala
 * [Books On Scala](http://www.scala-lang.org/node/959)
 * **Hands-on**
    * Ninety-Nine Scala Problems http://aperiodic.net/phil/scala/s-99/
