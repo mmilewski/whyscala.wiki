@@ -30,3 +30,6 @@ Twitter
 
 Netflix
 =======
+
+[Gawker-Media](http://downloads.typesafe.com/website/casestudies/Gawker-Media-Case-Study.pdf)
+=============
