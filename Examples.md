@@ -41,6 +41,39 @@ Partitioning, Grouping
    Give it a try!
 ```
 
+Sorting
+-------
+```scala
+    // scala
+    val items: List[String] = ...
+    val sortedItems = items.sorted    // could it be more obvious?
+
+    // list to sorted set
+    val sortedItems = items.to[SortedSet]
+    // or
+    val sortedItems = SortedSet(items : _*)    // Analogous to Python's foo(*items) mechanism
+```
+```java
+    // java
+
+    // Not so obvious version - I worked it out when wondering what is this FluentIterable thing in Guava API.
+    // Where to take instance of Comparator for basic types was also not so obvious.
+    List<String> items = ...;  // can be immutable/unmodifiable
+    List<String> sortedItems = FluentIterable.from(items).toSortedList(Ordering.natural());
+
+    // More common version, I guess.
+    List<String> items = ...;   // can be immutable/unmodifiable, so we have to make a new list
+    ArrayList<String> modifiableItems = new ArrayList<String>(items);
+    Collections.sort(modifiableItems);
+    List<String> sortedItems = modifiableItems;
+
+    // list to sorted set
+    SortedSet<String> sortedItems = FluentIterable.from(items).toSortedSet(Ordering.natural());
+    // or
+    SortedSet<String> sortedItems = new TreeSet(items);
+
+```
+
 Power of filtering + sorting + partitioning
 --------------------------------------------
 Divide a group of students from Canada by top grade and have them sorted by name. [src](http://parleys.com/play/5148922b0364bc17fc56c890/chapter35/about)
