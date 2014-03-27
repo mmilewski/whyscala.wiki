@@ -231,6 +231,14 @@ Converting collections - has to be simple
    val fruitsArray: Iterator[String] = fruitsArray.toIterator    // also fruitsList.iterator
    val fruitsStream: Stream[String] = fruitsArray.toStream       // also fruitsList.toStream
 
+   // Those methods are added for your convenience. General mechanism looks like this:
+   val fruitsSet: Set[String] = fruitsArray.to[Set]
+   val fruitsArray: Array[String] = fruitsArray.to[Array]
+   // this flexibility allows you to create any collection!
+   val fruitsBuffer: Buffer[String] = fruitsArray.to[ListBuffer]
+   val fruitsSortedSet: SortedSet[String] = fruitsArray.to[SortedSet]
+   val fruitsDLList: DoubleLinkedList[String] = fruitsArray.to[DoubleLinkedList]
+
 ```
 ```java
    // java
