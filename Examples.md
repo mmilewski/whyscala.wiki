@@ -161,10 +161,14 @@ Add required column to the list
                 break;
             }
         }
-        // No guarantee that `cols` is mutable, so we have to make a copy
-        List<Column> result = new ArrayList<Column>(cols);
+
         if (!present) {
+            // No guarantee that `cols` is mutable, so we have to make a copy.
+            List<Column> result = new ArrayList<Column>(cols);
             result.add(requiredColumn);
+            return Collections.unmodifiableList(result);
+            // Alternative version using Guava
+            return new ImmutableList.Builder<Column>().addAll(cols).add(requiredColumn).build();
         }
         return Collections.unmodifiableList(result);
     }
