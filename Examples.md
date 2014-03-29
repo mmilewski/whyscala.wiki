@@ -137,8 +137,8 @@ Add default column to the list
     // scala
     case class Column(name: String, id: Int)
     
-    def addDefaultColumn(cols: Seq[Column], defaultColumn: Column): Seq[Column] = {
-      if (cols.exists(_.id == defaultColumn.id)) cols else cols :+ defaultColumn
+    def appendColumnIfNotPresent(cols: Seq[Column], requiredColumn: Column): Seq[Column] = {
+      if (cols.exists(_.id == requiredColumn.id)) cols else cols :+ requiredColumn
     }
 ```
 ```java
@@ -153,19 +153,20 @@ Add default column to the list
         }
     }
 
-    public List<Column> addDefaultColumn(List<Column> cols, Column defaultColumn) {
+    public List<Column> appendColumnIfNotPresent(List<Column> cols, Column requiredColumn) {
         boolean present = false;
         for (Column col : cols) {
-            if (col.id.equals(defaultColumn.id) {
+            if (col.id.equals(requiredColumn.id) {
                 present = true;
                 break;
             }
         }
-        List<Column> result = new ArrayList<Column>(cols);  // No guarantee that `cols` is mutable.
+        // No guarantee that `cols` is mutable, so we have to make a copy
+        List<Column> result = new ArrayList<Column>(cols);
         if (!present) {
-            result.add(defaultColumn);
+            result.add(requiredColumn);
         }
-        return result;
+        return Collections.unmodifiableList(result);
     }
 ```
 
