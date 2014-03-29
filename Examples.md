@@ -107,6 +107,30 @@ Check if a string contains any uppercase character
     }
 ```
 
+Calculate number of instances of each word in a document
+--------------------------------------------------------
+```scala
+// scala
+reader.lines()
+      .flatMap(_.split(" "))
+      .groupBy(identity)
+      .mapValues(_.size)
+```
+
+```java
+// java 8
+reader.lines()
+      .flatMap(s -> s.splitAsStream(" "))
+      .collect(groupingBy(s -> s,
+               counting()));
+// or
+reader.lines()
+      .flatMap(s -> s.splitAsStream(" "))
+      .collect(groupingBy(s -> s,
+               reducing(s -> 1, Integer::sum)));
+```
+Reference: http://www.parleys.com/play/530758c5e4b06b7f61f3fba8/chapter61/about
+
 Add default column to the list
 ------------------------------
 ```scala
