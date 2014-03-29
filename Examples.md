@@ -131,8 +131,8 @@ reader.lines()
 ```
 Reference: http://www.parleys.com/play/530758c5e4b06b7f61f3fba8/chapter61/about
 
-Add default column to the list
-------------------------------
+Add required column to the list
+-------------------------------
 ```scala
     // scala
     case class Column(name: String, id: Int)
