@@ -14,7 +14,7 @@ Walmart
 * Nov 2013
 * Akka, Scala, Play Framework, Typesafe platform
 * http://www.nurun.com/en/news/nurun-launches-redesigned-transactional-platform-with-walmart-canada/
-* Advice from a developer who helped rebuild Walmart.ca with Scala and Play https://medium.com/p/d1818f25b2b7 
+* Advice from a developer who helped rebuild Walmart.ca with Scala and Play https://medium.com/p/d1818f25b2b7 by Kevin Webber
 
 Coursera
 ========
