@@ -47,6 +47,7 @@ Akka
 * Cheat Sheets for Reactive Programming https://github.com/sjuvekar/reactive-programming-scala/blob/master/ReactiveCheatSheet.md
 * The Road to Akka Cluster and Beyond (Jonas Bonér) http://www.slideshare.net/jboner/the-road-to-akka-cluster-and-beyond
 * Concurrency and Fault Tolerance http://www.toptal.com/scala/concurrency-and-fault-tolerance-made-easy-an-intro-to-akka
+* Reactive DDD with Akka http://pkaczor.blogspot.ca/2014/04/reactive-ddd-with-akka.html
 
 Akka at Conspire
 ----------------
