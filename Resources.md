@@ -7,8 +7,6 @@ Scala
 * The Neophyte's Guide to Scala
  * http://danielwestheide.com/scala/neophytes.html
  * http://danielwestheide.com/blog/archives/
-* Language
- * Scala's Types of Types http://ktoso.github.io/scala-types-of-types/ (Konrad ktoso Malawski)
 * Resources for Getting Started With Functional Programming and Scala 
  * http://nerd.kelseyinnis.com/blog/2013/01/07/resources-for-getting-started-with-functional-programming-and-scala/
 * Cake Pattern
@@ -48,10 +46,13 @@ Akka
 * Scala IO Excercises https://github.com/RayRoestenburg/scala-io-exercise-1
 * Cheat Sheets for Reactive Programming https://github.com/sjuvekar/reactive-programming-scala/blob/master/ReactiveCheatSheet.md
 * The Road to Akka Cluster and Beyond (Jonas Bonér) http://www.slideshare.net/jboner/the-road-to-akka-cluster-and-beyond
-* Concurrency and Fault Tolerance http://www.toptal.com/scala/concurrency-and-fault-tolerance-made-easy-an-intro-to-akka
-* Reactive DDD with Akka 
-  * http://pkaczor.blogspot.ca/2014/04/reactive-ddd-with-akka.html
-  * http://pkaczor.blogspot.ca/2014/04/reactive-ddd-with-akka-lesson-2.html
+* http://www.infoq.com/presentations/akka-design-patterns/ (Jamie Allen)
+  * Guaranteed Delivery Doesn't Exist - Akka will do something at most once.
+  * Mailboxes - Durable Mailboxes = don't; No guarantee the message will even get to the mailbox
+  * We don't know what messages don't get to us
+  * Build sources of truth, then make system respond to it. Things may get lost somewhere in between; Build Sentinels responsible for querying the source of truth and align actor to it
+    * System is resilient to messages it didn't receive
+    * System is less comples than attempting to guarantee no message loss
 
 Akka at Conspire
 ----------------
