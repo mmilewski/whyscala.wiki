@@ -1,3 +1,5 @@
+Case Studies
+======
 Read [Case Studies](http://www.typesafe.com/company/casestudies) on Typesafe's page
 
 OOYALA
