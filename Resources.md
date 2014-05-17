@@ -7,6 +7,8 @@ Scala
 * The Neophyte's Guide to Scala
  * http://danielwestheide.com/scala/neophytes.html
  * http://danielwestheide.com/blog/archives/
+* Language
+ * Scala's Types of Types http://ktoso.github.io/scala-types-of-types/ (Konrad ktoso Malawski)
 * Resources for Getting Started With Functional Programming and Scala 
  * http://nerd.kelseyinnis.com/blog/2013/01/07/resources-for-getting-started-with-functional-programming-and-scala/
 * Cake Pattern
