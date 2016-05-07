@@ -341,17 +341,19 @@ Optionals should respect basic laws
     Function<String, String> f = s -> null;
     Function<String, String> g = String::valueOf;
     
-    //lawless
+    // lawless
     o.map(g.compose(f));  // Optional[null]
     o.map(f).map(g);  // Optional.empty
     
-    //This is because
+    // This is because
     o.map(f);  // Optional.empty
     
-    //Once again for clarity
+    // Once again for clarity. The problem is that Java's Optional tries to be useful
+    // and for non-empty object returns Optional.ofNullable(mapper.apply(value))
+    // rather than just mapper.apply(value)
     o.map(s -> null);  // Optional.empty
     
-    //And now for more lolz
+    // And now...
     o.flatMap(s -> null);  // throws NullPointerException
 ```
 
@@ -359,7 +361,7 @@ In Scala it works as expected
 ```scala
 val f = (s:String) => null
 val g = (x:String) => String.valueOf(x)
-val mapMap = Option(“hello”).map(f).map(g)          // Some(null)
+val mapMap = Option("hello").map(f).map(g)          // Some(null)
 val mapAndThen = Option("Hello").map(f.andThen(g))  // Some(null)
 val mapCompose = Option("Hello").map(g.compose(f))  // Some(null)
 ```
